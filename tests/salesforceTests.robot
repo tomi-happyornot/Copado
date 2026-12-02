@@ -282,8 +282,8 @@ Create Quote for Existing Opportunity
     ${PdfName}             GetText                     HON_AmericasOrderFormPDF
     Log To Console         ${PdfName}
     ClickText              Download
-    #May need to add pause here for download to be ready
-    UsePdf                 ${PdfName}
+    #Added pause here to wait for download to be ready
+    Wait Until Keyword Succeeds    30s    2s    UsePdf    ${PdfName}
     ${PdfText}             GetPdfText
     Log To Console         ${PdfText}
     VerifyPdfText          Exhibit A
