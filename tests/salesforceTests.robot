@@ -209,19 +209,22 @@ Create Quote for Existing Opportunity
     # same problem than with CPQ. ask Ilari
 
     VerifyText             Select Product Type
+    UseModal               On    //lightning-modal
+    ClickText              Main Product
     #Open version to select first option regardless of dynamic content number
-    ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[1]                timeout=10
-
-    ClickElement           xpath=/html/body/lightning-overlay-container/div/lightning-modal-base/lightning-focus-trap/slot/section/div/div/lightning-modal/lightning-modal-footer/div/slot/div/div[2]/lightning-button/button    timeout=10
+    #ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[1]                timeout=10
+    ClickText              Next
+    #ClickElement           xpath=/html/body/lightning-overlay-container/div/lightning-modal-base/lightning-focus-trap/slot/section/div/div/lightning-modal/lightning-modal-footer/div/slot/div/div[2]/lightning-button/button    timeout=10
 
     VerifyText             Select Main Product
-
+    Click Text             Smiley Digital
     #Click Smiley Digital ([3] at the end of path refers to 3rd product in the list)
-    ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[3]                timeout=10
+    #ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[3]                timeout=10
     ClickText              Next                        partial_match=False
 
     VerifyText             Selected: Smiley Digital
     ClickText              Add                         partial_match=False
+    UseModal               Off
 
     #Back in Edit lines Main view
     VerifyText             Selected Products
