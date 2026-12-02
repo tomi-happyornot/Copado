@@ -206,20 +206,16 @@ Create Quote for Existing Opportunity
     VerifyText             Selected Products
     ClickText              Add Product
     UseModal               Off
-    # same problem than with CPQ. ask Ilari
 
+    #Main Product Selection Screen
     VerifyText             Select Product Type
-    UseModal               On    //lightning-modal
+    #Modal picked from UI element (inspect)
+    UseModal               On                          //lightning-modal
     ClickText              Main Product
-    #Open version to select first option regardless of dynamic content number
-    #ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[1]                timeout=10
     ClickText              Next
-    #ClickElement           xpath=/html/body/lightning-overlay-container/div/lightning-modal-base/lightning-focus-trap/slot/section/div/div/lightning-modal/lightning-modal-footer/div/slot/div/div[2]/lightning-button/button    timeout=10
 
     VerifyText             Select Main Product
     Click Text             Smiley Digital
-    #Click Smiley Digital ([3] at the end of path refers to 3rd product in the list)
-    #ClickElement           xpath=//*[starts-with(@id,"modal-content-")]/slot/div/div/div/div[3]                timeout=10
     ClickText              Next                        partial_match=False
 
     VerifyText             Selected: Smiley Digital
@@ -234,21 +230,21 @@ Create Quote for Existing Opportunity
     VerifyText             WEB-SMILEY-SUB-LIST
 
 
-    #ClickText              Add Product
-    #VerifyText             Select Subproduct
-    #VerifyText             Smiley Touch Pipe Leg
+    #ClickText             Add Product
+    #VerifyText            Select Subproduct
+    #VerifyText            Smiley Touch Pipe Leg
     #ClickText             Smiley Touch Pipe Leg
-    #ClickText              Next                        partial_match=False
-    # VerifyText             Select Subproducts
-    # ClickText              Add                         partial_match=False
-    # VerifyText             Create Quote
-    # VerifyText             Selected Products
+    #ClickText             Next                        partial_match=False
+    # VerifyText           Select Subproducts
+    # ClickText            Add                         partial_match=False
+    # VerifyText           Create Quote
+    # VerifyText           Selected Products
     ClickText              Save Quote
 
     #Edit Quote and Sync it to Opportunity
 
 
-    VerifyText             Quote (Standard
+    VerifyText             Quote (Standard)
     VerifyField            Status                      Draft                       partial_match=True
     ClickText              Submit for Approval
     #Validate country and checkquote without approval requirement
@@ -283,19 +279,43 @@ Create Quote for Existing Opportunity
     ClickItem              HON_AmericasOrderFormPDF    anchor=Notes & Attachments
     VerifyText             HON_AmericasOrderFormPDF
     # Use PDF, how to find correct file to validate
-    ${PdfName}             GetText                HON_AmericasOrderFormPDF
+    ${PdfName}             GetText                     HON_AmericasOrderFormPDF
+    Log To Console         ${PdfName}
     ClickText              Download
+    #May need to add pause here for download to be ready
     UsePdf                 ${PdfName}
     ${PdfText}             GetPdfText
     Log To Console         ${PdfText}
     VerifyPdfText          Exhibit A
-    ${TableText}           GetPdfText             between=Products and Services???Recurring Annual Total
+    #Picking Table from PDF to separate variable
+    ${TableText}           GetPdfText                  between=Products and Services???Recurring Annual Total
     Log To Console         ${TableText}
-    @{RowText}             Split String           ${TableText}                     Smiley
+    #Saving rows as a list
+    @{RowText}             Split String                ${TableText}                Smiley
+    Log To Console         ${RowText}[0]
+    #Checking header row from table
+    Should Contain         ${RowText}[0]               Product
+    Should Contain         ${RowText}[0]               Quantity
+    Should Contain         ${RowText}[0]               StartDate
+    Should Contain         ${RowText}[0]               End Date
+    Should Contain         ${RowText}[0]               OrderTerm
+    Should Contain         ${RowText}[0]               Type
+    Should Contain         ${RowText}[0]               Annual /Unit Price
+    Should Contain         ${RowText}[0]               Total Price
+    
+    #1st Product row from pdf table
     Log To Console         ${RowText}[1]
+    Should Contain         ${RowText}[1]               Digital Setup Fee
+    #Finding original Opportunity start date from document
+    Should Contain         ${RowText}[1]               ${StartDateVerify}
+    
+    #2nd Product row
+    Log To Console         ${RowText}[2]
+    Should Contain         ${RowText}[2]               Digital Subscription
+    Should Contain         ${RowText}[2]               ${StartDateVerify}
+
     ClickText              Close
     UseModal               Off
-
 
 
     ClickText              Details
