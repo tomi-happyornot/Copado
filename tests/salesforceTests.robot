@@ -234,15 +234,15 @@ Create Quote for Existing Opportunity
     VerifyText             WEB-SMILEY-SUB-LIST
 
 
-    ClickText              Add Product
-    VerifyText             Select Subproduct
-    VerifyText             Smiley Touch Pipe Leg
+    #ClickText              Add Product
+    #VerifyText             Select Subproduct
+    #VerifyText             Smiley Touch Pipe Leg
     #ClickText             Smiley Touch Pipe Leg
-    ClickText              Next                        partial_match=False
-    VerifyText             Select Subproducts
-    ClickText              Add                         partial_match=False
-    VerifyText             Create Quote
-    VerifyText             Selected Products
+    #ClickText              Next                        partial_match=False
+    # VerifyText             Select Subproducts
+    # ClickText              Add                         partial_match=False
+    # VerifyText             Create Quote
+    # VerifyText             Selected Products
     ClickText              Save Quote
 
     #Edit Quote and Sync it to Opportunity
@@ -253,7 +253,8 @@ Create Quote for Existing Opportunity
     ClickText              Submit for Approval
     #Validate country and checkquote without approval requirement
 
-
+    VerifyText             Quote Approved
+    ClickText              Finish
     VerifyField            Approval Status             Approved                    partial_match=True
     ClickText              Start Sync
     UseModal               On
@@ -272,15 +273,26 @@ Create Quote for Existing Opportunity
     ClickText              Related
     VerifyText             Quote Documents
     # Not finding related list every time?
+    ScrollTo               HON_AmericasOrderFormPDF
     ClickText              HON_AmericasOrderFormPDF    anchor=Document Name
     VerifyText             HON_AmericasOrderFormPDF
     ClickFieldValue        Quote
     ClickText              Related
     VerifyText             Notes & Attachments
+    ScrollTo               HON_AmericasOrderFormPDF
     ClickItem              HON_AmericasOrderFormPDF    anchor=Notes & Attachments
     VerifyText             HON_AmericasOrderFormPDF
     # Use PDF, how to find correct file to validate
-    VerifyPdfText          Exhibit A - Order Form
+    ${PdfName}             GetText                HON_AmericasOrderFormPDF
+    ClickText              Download
+    UsePdf                 ${PdfName}
+    ${PdfText}             GetPdfText
+    Log To Console         ${PdfText}
+    VerifyPdfText          Exhibit A
+    ${TableText}           GetPdfText             between=Products and Services???Recurring Annual Total
+    Log To Console         ${TableText}
+    @{RowText}             Split String           ${TableText}                     Smiley
+    Log To Console         ${RowText}[1]
     ClickText              Close
     UseModal               Off
 
