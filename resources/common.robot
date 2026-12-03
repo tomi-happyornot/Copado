@@ -6,6 +6,7 @@ Library                   String
 Library                   DateTime
 Library                   FakerLibrary
 Library                   Collections
+Library                   QVision
 
 
 *** Variables ***
@@ -18,7 +19,7 @@ ${home_url}               ${login_url}/lightning/page/home
 Setup Browser
     # Setting search order is not really needed here, but given as an example 
     # if you need to use multiple libraries containing keywords with duplicate names
-    Set Library Search Order                          QForce    QWeb
+    Set Library Search Order                          QForce    QWeb    QVision
     Open Browser          about:blank                 ${BROWSER}
     SetConfig             LineBreak                   ${EMPTY}               #\ue000
     Evaluate              random.seed()               random                 # initialize random generator
