@@ -265,7 +265,7 @@ Create Quote for Existing Opportunity
     ClickText              Generate                    anchor=2
     UseModal               Off
 
-    UseModal               On
+    #UseModal               On
     ClickText              Related
     VerifyText             Quote Documents
     # Not finding related list every time?
@@ -278,6 +278,34 @@ Create Quote for Existing Opportunity
     ScrollTo               HON_AmericasOrderFormPDF
     ClickItem              HON_AmericasOrderFormPDF    anchor=Notes & Attachments
     VerifyText             HON_AmericasOrderFormPDF
+    
+    Set Library Search Order                           QVision                    QForce
+    #Open Downloads
+    HotKey                        ctrl                        j
+    VerifyText                    Recent download history
+    ClickText                     .pdf                        anchor=Recent download history
+    ClickText                        100%                
+    WriteText                        150\n  
+    VerifyText                        Exhibit A - Order Form
+    VerifyRow                        Date:                        Dec-3-2026
+    ClickText                        Address details
+    #HotKey                        pagedown
+    FOR                        ${i}                 IN RANGE                        10
+        ${visible}=            IsText               MASTER SUBSCRIPTION AGREEMENT
+        IF                     ${visible}
+            Exit For Loop
+        ELSE
+            # HotKey                        Down
+            HotKey                        pagedown
+        END
+    END
+    VerifyTableCell               Smiley Digital Setup Fee        Quantity         1    below=10    above=10    left=5    right=5
+    VerifyTableCell               Smiley Digital Setup Fee        Start            1/2/2027         table_caption=Products and Services:
+    VerifyTableCell               Smiley Digital Subscription     Order            12               table_caption=Products and Services:    left=5    right=5
+    #HotKey                        Down
+    Set Library Search Order      QForce                           QVision
+    CloseOthers
+
     # Use PDF, how to find correct file to validate
     ${PdfName}             GetText                     HON_AmericasOrderFormPDF
     Log To Console         ${PdfName}
@@ -315,7 +343,7 @@ Create Quote for Existing Opportunity
     Should Contain         ${RowText}[2]               ${StartDateVerify}
 
     ClickText              Close
-    UseModal               Off
+    #UseModal               Off
 
 
     ClickText              Details
@@ -327,6 +355,24 @@ Create Quote for Existing Opportunity
     ${QuoteArr}            GetFieldValue               ARR
     ${QuoteId}             get record id from url
     ClickFieldValue        Opportunity Name
+    ScrollTo               Quick Pricing & Numbers
     VerifyField            ARR                         ${QuoteArr}                 partial_match=True
     ClickText              Quotes (Standard)
-    VerifyText             ${QuoteName}
+
+    #Table Looping Example
+    UseTable               Quote (Standard) Number
+    VerifyTable            r2/c?Quote (Standard) Name                       ${QuoteName}
+    ClickCell              r2/c?Quote (Standard) Name                       tag=a
+    UseTable               Sales Price
+    ${Rows}                GetTableRow                        //last
+    FOR                    ${i}                        IN RANGE                    2                    ${Rows+1}
+        ClickCell          r${i}/c?Product             tag=a
+        Sleep              1
+        Back
+        VerifyText         Quote Line Items
+    END
+    #VerifyText             ${QuoteName}
+    
+    #Table Example
+    # UseTable               Quote (Standard) Name
+    # ClickCell              r2/c2
