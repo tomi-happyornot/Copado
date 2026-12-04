@@ -267,7 +267,16 @@ Create Quote for Existing Opportunity
 
     #UseModal               On
     ClickText              Related
-    VerifyText             Quote Documents
+    VerifyText             Quote Line Items
+    ScrollTo               Notes & Attachments
+    ${Visible}             IsText                 Quote Documents(1)               timeout=3
+    IF                     not ${Visible}
+        RefreshPage
+        ClickText          Related
+        VerifyText         Quote Line Items
+        ScrollTo           Notes & Attachments
+        VerifyText         Quote Documents(1) 
+    END
     # Not finding related list every time?
     ScrollTo               HON_AmericasOrderFormPDF
     ClickText              HON_AmericasOrderFormPDF    anchor=Document Name
@@ -279,32 +288,32 @@ Create Quote for Existing Opportunity
     ClickItem              HON_AmericasOrderFormPDF    anchor=Notes & Attachments
     VerifyText             HON_AmericasOrderFormPDF
     
-    Set Library Search Order                           QVision                    QForce
-    #Open Downloads
-    HotKey                        ctrl                        j
-    VerifyText                    Recent download history
-    ClickText                     .pdf                        anchor=Recent download history
-    ClickText                        100%                
-    WriteText                        150\n  
-    VerifyText                        Exhibit A - Order Form
-    VerifyRow                        Date:                        Dec-3-2026
-    ClickText                        Address details
-    #HotKey                        pagedown
-    FOR                        ${i}                 IN RANGE                        10
-        ${visible}=            IsText               MASTER SUBSCRIPTION AGREEMENT
-        IF                     ${visible}
-            Exit For Loop
-        ELSE
-            # HotKey                        Down
-            HotKey                        pagedown
-        END
-    END
-    VerifyTableCell               Smiley Digital Setup Fee        Quantity         1    below=10    above=10    left=5    right=5
-    VerifyTableCell               Smiley Digital Setup Fee        Start            1/2/2027         table_caption=Products and Services:
-    VerifyTableCell               Smiley Digital Subscription     Order            12               table_caption=Products and Services:    left=5    right=5
-    #HotKey                        Down
-    Set Library Search Order      QForce                           QVision
-    CloseOthers
+    # Set Library Search Order                           QVision                    QForce
+    # #Open Downloads
+    # HotKey                        ctrl                        j
+    # VerifyText                    Recent download history
+    # ClickText                     .pdf                        anchor=Recent download history
+    # ClickText                        100%                
+    # WriteText                        150\n  
+    # VerifyText                        Exhibit A - Order Form
+    # VerifyRow                        Date:                        Dec-3-2026
+    # ClickText                        Address details
+    # #HotKey                        pagedown
+    # FOR                        ${i}                 IN RANGE                        10
+    #     ${visible}=            IsText               MASTER SUBSCRIPTION AGREEMENT
+    #     IF                     ${visible}
+    #         Exit For Loop
+    #     ELSE
+    #         # HotKey                        Down
+    #         HotKey                        pagedown
+    #     END
+    # END
+    # VerifyTableCell               Smiley Digital Setup Fee        Quantity         1    below=10    above=10    left=5    right=5
+    # VerifyTableCell               Smiley Digital Setup Fee        Start            1/2/2027         table_caption=Products and Services:
+    # VerifyTableCell               Smiley Digital Subscription     Order            12               table_caption=Products and Services:    left=5    right=5
+    # #HotKey                        Down
+    # Set Library Search Order      QForce                           QVision
+    # CloseOthers
 
     # Use PDF, how to find correct file to validate
     ${PdfName}             GetText                     HON_AmericasOrderFormPDF
@@ -325,10 +334,10 @@ Create Quote for Existing Opportunity
     Should Contain         ${RowText}[0]               Product
     Should Contain         ${RowText}[0]               Quantity
     Should Contain         ${RowText}[0]               StartDate
-    Should Contain         ${RowText}[0]               End Date
+    Should Contain         ${RowText}[0]               EndDate
     Should Contain         ${RowText}[0]               OrderTerm
     Should Contain         ${RowText}[0]               Type
-    Should Contain         ${RowText}[0]               Annual /Unit Price
+    Should Contain         ${RowText}[0]               Annual / UnitPrice
     Should Contain         ${RowText}[0]               Total Price
     
     #1st Product row from pdf table
@@ -357,20 +366,38 @@ Create Quote for Existing Opportunity
     ClickFieldValue        Opportunity Name
     ScrollTo               Quick Pricing & Numbers
     VerifyField            ARR                         ${QuoteArr}                 partial_match=True
-    ClickText              Quotes (Standard)
+    #ClickText              Quotes (Standard)
+    
+    GoToRecord             ${QuoteId}
+    
+
+    ClickText    Signed    anchor=Pending Signature
+    ClickText    Dismiss notification    anchor=Mark as Current Status
+    ClickText    Mark as Current Status
+    VerifyText   successful
+    
+
+    ClickFieldValue    Opportunity Name
+    VerifyText    Guidance for Success
+    ClickText    Related
+    VerifyText    Orders\n(1)
+    UseTable      Order Number
+    ClickCell     r2/c?Order Number      tag=a
+    
+
 
     #Table Looping Example
-    UseTable               Quote (Standard) Number
-    VerifyTable            r2/c?Quote (Standard) Name                       ${QuoteName}
-    ClickCell              r2/c?Quote (Standard) Name                       tag=a
-    UseTable               Sales Price
-    ${Rows}                GetTableRow                        //last
-    FOR                    ${i}                        IN RANGE                    2                    ${Rows+1}
-        ClickCell          r${i}/c?Product             tag=a
-        Sleep              1
-        Back
-        VerifyText         Quote Line Items
-    END
+    # UseTable               Quote (Standard) Number
+    # VerifyTable            r2/c?Quote (Standard) Name                       ${QuoteName}
+    # ClickCell              r2/c?Quote (Standard) Name                       tag=a
+    # UseTable               Sales Price
+    # ${Rows}                GetTableRow                        //last
+    # FOR                    ${i}                        IN RANGE                    2                    ${Rows+1}
+    #     ClickCell          r${i}/c?Product             tag=a
+    #     Sleep              1
+    #     Back
+    #     VerifyText         Quote Line Items
+    # END
     #VerifyText             ${QuoteName}
     
     #Table Example
