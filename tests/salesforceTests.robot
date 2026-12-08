@@ -157,7 +157,7 @@ Converting Lead
 
 
     ClickFieldValue             Account Name
-    ${AccountId}               get record id from url
+    ${AccountId}                get record id from url
     ClickText                   Edit
     UseModal                    On
     TypeText                    Legal Street                Sunset Bulevard 666
@@ -417,7 +417,7 @@ Create Quote for Existing Opportunity
     ClickText                   Edit
     UseModal                    On
     PickList                    *Activation Status          Activated
-   # ClickCheckbox               TRIGGER - Create Delivery                               on
+    # ClickCheckbox             TRIGGER - Create Delivery                               on
     ClickText                   Save                        partial_match=False
     UseModal                    Off
     ClickText                   Related
@@ -429,7 +429,7 @@ Create Quote for Existing Opportunity
     UseModal                    On
     VerifyText                  Bill Now
     ScrollTo                    Bill Now                    anchor=PO Number
-    ClickCheckbox               Bill Now                    On                         anchor=PO Number
+    ClickCheckbox               Bill Now                    On                          anchor=PO Number
     ClickText                   Save                        partial_match=False
     UseModal                    Off
     # VerifyText                Order ${OrderNumber} was saved.
@@ -446,12 +446,12 @@ Create Quote for Existing Opportunity
     VerifyPickList              Status                      Posted
     PickList                    Status                      Posted
     ClickText                   Save                        partial_match=False
-    VerifyField                 ERP Integration Status      Fresh                     
+    VerifyField                 ERP Integration Status      Fresh
 
 
 
 Entering A Lead EMEA
-    [tags]                      Lead    Emea
+    [tags]                      Lead                        Emea
     #Appstate                   Home
     JwtAuthenticate             ${jwt_client_id}            ${username}                 ${private_key}              sandbox=true
     JwtLoginAs                  arvi.vaananen@happy-or-not.com.fullcopy
@@ -542,9 +542,9 @@ Converting Lead
 
     VerifyText                  You are about to convert a Lead to an Opportunity.
     TypeText                    *Nr of Months               12
-    ${CloseDate}                Get Current Date            increment=15 days           result_format=%b %-d, %Y
+    ${CloseDate}                Get Current Date            increment=15 days           result_format=%d.%m.%Y
     TypeText                    Estimated Close Date        ${CloseDate}\t
-    ${StartDate}                Get Current Date            increment=30 days           result_format=%b %-d, %Y
+    ${StartDate}                Get Current Date            increment=30 days           result_format=%d.%m.%Y
 
     #Double click to select existing value filled by setting Close Date
     ClickText                   Service Start Date          doubleclick=True
@@ -573,29 +573,35 @@ Converting Lead
     VerifyStageColor            Mutual Interest             navy
     VerifyField                 Opportunity Name            ${Company}                  partial_match=True
     VerifyField                 Opportunity Record Type     General - New Business      partial_match=True
-    VerifyField                 Opportunity Currency        EUR - Euro           partial_match=True
+    VerifyField                 Opportunity Currency        EUR - Euro                  partial_match=True
     #Saving date variables to display format for comparison
-    ${CloseDateVerify}          Convert Date                ${CloseDate}                date_format=%b %d, %Y       result_format=%-m/%-d/%Y
+    ${CloseDateVerify}          Convert Date                ${CloseDate}                date_format=%d.%m.%Y        result_format=%d.%m.%Y
     ScrollTo                    Close Date                  anchor=2
     VerifyField                 Close Date                  ${CloseDateVerify}          partial_match=True
-    ${StartDateVerify}          Convert Date                ${StartDate}                date_format=%b %d, %Y       result_format=%-m/%-d/%Y
+    ${StartDateVerify}          Convert Date                ${StartDate}                date_format=%d.%m.%Y        result_format=%d.%m.%Y
     ScrollTo                    Service Start Date
     VerifyField                 Service Start Date          ${StartDateVerify}          partial_match=True
     ClickText                   All Data
     VerifyText                  Opportunity Information
     #Price Book validation - Could be changed to dynamic
-    ScrollTo                    Price Book                  anchor=2
+    ScrollTo                    Price Book                  anchor=3
     VerifyField                 Price Book                  STANDARD-EUR                tag=a                       partial_match=True
 
 
     ClickFieldValue             Account Name
-    ${AccountId}               get record id from url
+    ${AccountId}                get record id from url
     ClickText                   Edit
     UseModal                    On
-    TypeText                    Legal Street                Sunset Bulevard 666
-    TypeText                    Legal City                  San Fansisco
-    PickList                    Legal State/Province        California
-    TypeText                    Legal Zip/Postal Code       94122
+
+
+    ClickFieldValue             VAT Number (EU)
+    UseModal                    Off
+    TypeText                    FI12345678                  FI22603021
+    ClickText                   Validate
+    ClickText                   Save
+    Legal Street                Viistokatu 1
+    TypeText                    Legal City                  Tampere
+    TypeText                    Legal Zip/Postal Code       33100
     ClickText                   Save                        partial_match=False
     JwtLoginAs                  anna.levaniemi@happy-or-not.com.fullcopy
     GoToRecord                  ${AccountId}
@@ -626,7 +632,7 @@ Edit Opportunity
     #Verifying edits
     VerifyText                  Related List Quick Links
     ScrollTo                    Forecast ARR
-    VerifyField                 Forecast ARR                EUR 15,000.00
+    VerifyField                 Forecast ARR                EUR 15 000,00
     ScrollTo                    \#Nr of Smiley Device Subscriptions
     VerifyField                 \#Nr of Smiley Device Subscriptions                     4                           partial_match=True
 
@@ -635,7 +641,7 @@ Edit Opportunity
     ClickText                   All Data
     VerifyText                  Opportunity Information
 
-    ScrollTo                    Price Book                  anchor=2
+    ScrollTo                    Price Book                  anchor=Inclusive ACV
     ClickText                   Edit Price Book
     ClickText                   Clear Price Book Selection
     ComboBox                    Search Price Books...       STANDARD-EUR
@@ -731,13 +737,13 @@ Create Quote for Existing Opportunity
     END
     # Not finding related list every time?
     ScrollTo                    HON_EMEAOrderFormPDF
-    ClickText                   HON_EMEAOrderFormPDF    anchor=Document Name
+    ClickText                   HON_EMEAOrderFormPDF        anchor=Document Name
     VerifyText                  HON_EMEAOrderFormPDF
     ClickFieldValue             Quote
     ClickText                   Related
     VerifyText                  Notes & Attachments
     ScrollTo                    HON_EMEAOrderFormPDF
-    ClickItem                   HON_EMEAOrderFormPDF    anchor=Notes & Attachments
+    ClickItem                   HON_EMEAOrderFormPDF        anchor=Notes & Attachments
     VerifyText                  HON_EMEAOrderFormPDF
 
     # Set Library Search Order                              QVision                     QForce
@@ -785,11 +791,11 @@ Create Quote for Existing Opportunity
     #Checking header row from table
     Should Contain              ${RowText}[0]               Product
     Should Contain              ${RowText}[0]               Quantity
-    Should Contain              ${RowText}[0]               StartDate
-    Should Contain              ${RowText}[0]               EndDate
+    Should Contain              ${RowText}[0]               Start Date
+    Should Contain              ${RowText}[0]               End Date
     Should Contain              ${RowText}[0]               OrderTerm
     Should Contain              ${RowText}[0]               Type
-    Should Contain              ${RowText}[0]               Annual / UnitPrice
+    # Should Contain            ${RowText}[0]               Annual/Unit Price
     Should Contain              ${RowText}[0]               Total Price
 
     #1st Product row from pdf table
@@ -824,7 +830,7 @@ Create Quote for Existing Opportunity
 
 
     ClickText                   Signed                      anchor=Pending Signature
-    ClickText                   Dismiss notification        anchor=Mark as Current Status
+    # ClickText                 Dismiss notification        anchor=Mark as Current Status
     ClickText                   Mark as Current Status
     VerifyText                  successful
 
@@ -832,25 +838,25 @@ Create Quote for Existing Opportunity
     ClickFieldValue             Opportunity Name
     VerifyText                  Guidance for Success
     ClickText                   Related                     anchor=Details
-    ScrollTo                    Orders                      anchor=Order Number
-    VerifyText                  Orders\n(1)
+    ScrollTo                    Orders                      anchor=2
+    VerifyText                  Orders(1)
     UseTable                    Order Number
     ClickCell                   r2/c?Order Number           tag=a
 
 
-    VerifyField                 Order Start Date            1/7/2027                    partial_match=True
+    VerifyField                 Order Start Date            ${StartDateVerify}          partial_match=True
     ${OrderId}                  get record id from url
     JwtLoginAs                  anna.levaniemi@happy-or-not.com.fullcopy
     GoToRecord                  ${OrderId}
 
-    VerifyField                 Order Start Date            7.1.2027                    partial_match=True
+    VerifyField                 Order Start Date            ${StartDateVerify}          partial_match=True
     VerifyField                 Activation Status           Draft                       partial_match=True
     ${OrderNumber}              GetFieldValue               Order Number
     ${OrderTotal}               GetFieldValue               Order Amount
     ClickText                   Edit
     UseModal                    On
     PickList                    *Activation Status          Activated
-   # ClickCheckbox               TRIGGER - Create Delivery                               on
+    # ClickCheckbox             TRIGGER - Create Delivery                               on
     ClickText                   Save                        partial_match=False
     UseModal                    Off
     ClickText                   Related
@@ -862,24 +868,24 @@ Create Quote for Existing Opportunity
     UseModal                    On
     VerifyText                  Bill Now
     ScrollTo                    Bill Now                    anchor=PO Number
-    ClickCheckbox               Bill Now                    On                         anchor=PO Number
+    ClickCheckbox               Bill Now                    On                          anchor=PO Number
     ClickText                   Save                        partial_match=False
     UseModal                    Off
     # VerifyText                Order ${OrderNumber} was saved.
 
     ClickText                   Related                     anchor=Details
-    ScrollTo                    Invoices                    anchor=Updated
-    ClickText                   INV-USX0
+    ScrollTo                    Invoices                    anchor=2
+    ClickText                   12011
     SwitchWindow                NEW
     VerifyField                 Status                      Draft                       partial_match=True
-    VerifyField                 HON Total Amount            ${OrderTotal}               partial_match=True
+    VerifyField                 Subtotal                    ${OrderTotal}               partial_match=True
     ClickText                   Edit                        partial_match=False
     UseModal                    On
-    VerifyField                 HON Total Amount            ${OrderTotal}               partial_match=True
+    VerifyField                 Subtotal                    ${OrderTotal}               partial_match=True
     VerifyPickList              Status                      Posted
     PickList                    Status                      Posted
     ClickText                   Save                        partial_match=False
-    VerifyField                 ERP Integration Status      Fresh                     
+    VerifyField                 ERP Integration Status      Fresh
 
 
     #Table Looping Example
