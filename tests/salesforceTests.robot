@@ -521,7 +521,7 @@ Entering A Lead EMEA
 
     #                           DeleteRecord                Lead                        ${LeadId}
 
-Converting Lead
+Converting Lead EMEA
     [Documentation]             HON Lead conversion
     [Tags]                      Lead                        Regression
     JwtAuthenticate             ${jwt_client_id}            ${username}                 ${private_key}              sandbox=true
@@ -599,7 +599,7 @@ Converting Lead
     TypeText                    FI12345678                  FI22603021
     ClickText                   Validate
     ClickText                   Save
-    Legal Street                Viistokatu 1
+    TypeText                    Legal Street                Viistokatu 1
     TypeText                    Legal City                  Tampere
     TypeText                    Legal Zip/Postal Code       33100
     ClickText                   Save                        partial_match=False
@@ -612,7 +612,7 @@ Converting Lead
     ClickText                   Save                        partial_match=False
     UseModal                    Off
 
-Edit Opportunity
+Edit Opportunity EMEA
     [Documentation]             HON Opportunity Edit
     [Tags]                      Opportunity
     # Add selection of opportunity ID to previous test and add here and validate
@@ -648,7 +648,7 @@ Edit Opportunity
     ClickText                   Save
 
 
-Create Quote for Existing Opportunity
+Create Quote for Existing Opportunity EMEA
     [Documentation]             Create Quote (Standard)
     [Tags]                      Quote(Standard)
 
