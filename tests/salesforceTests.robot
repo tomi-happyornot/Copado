@@ -391,7 +391,7 @@ Create Quote for Existing Opportunity
 
 
     ClickText                   Signed                      anchor=Pending Signature
-    ClickText                   Dismiss notification        anchor=Mark as Current Status
+    #ClickText                   Dismiss notification        anchor=Mark as Current Status
     ClickText                   Mark as Current Status
     VerifyText                  successful
 
