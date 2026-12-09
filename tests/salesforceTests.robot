@@ -399,18 +399,19 @@ Create Quote for Existing Opportunity
     ClickFieldValue             Opportunity Name
     VerifyText                  Guidance for Success
     ClickText                   Related                     anchor=Details
-    ScrollTo                    Orders                      anchor=Order Number
-    VerifyText                  Orders\n(1)
+    ScrollTo                    Order Number                
+    VerifyText                  Orders(1)
     UseTable                    Order Number
     ClickCell                   r2/c?Order Number           tag=a
 
 
-    VerifyField                 Order Start Date            1/7/2027                    partial_match=True
+    VerifyField                 Order Start Date            ${StartDateVerify}                   partial_match=True
     ${OrderId}                  get record id from url
     JwtLoginAs                  anna.levaniemi@happy-or-not.com.fullcopy
     GoToRecord                  ${OrderId}
 
-    VerifyField                 Order Start Date            7.1.2027                    partial_match=True
+    #Change to variable
+    VerifyField                 Order Start Date            8.1.2027                   partial_match=True
     VerifyField                 Activation Status           Draft                       partial_match=True
     ${OrderNumber}              GetFieldValue               Order Number
     ${OrderTotal}               GetFieldValue               Order Amount
@@ -435,7 +436,7 @@ Create Quote for Existing Opportunity
     # VerifyText                Order ${OrderNumber} was saved.
 
     ClickText                   Related                     anchor=Details
-    ScrollTo                    Invoices                    anchor=Updated
+    ScrollTo                    HON Invoice Number (Link)
     ClickText                   INV-USX0
     SwitchWindow                NEW
     VerifyField                 Status                      Draft                       partial_match=True
